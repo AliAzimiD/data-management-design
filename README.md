@@ -1,118 +1,24 @@
+# Configurable data management
 
+Design notes for an application where users define record types, choose fields and manage rows through a web interface. The two original repositories now share one design space.
 
-# Data Management Backend
+## Project status
 
-This repository contains the backend service for the Enhanced Data Management Application. The backend provides a robust API for managing dynamic data types, fields, and rows, with advanced features like CSV import/export and history tracking.
+The repository contains specifications and a [starter package manifest](backend/package.json). The API, database schema, React application and tests have yet to be implemented. There is no installation step for reviewing the design.
 
-## Tech Stack
+## How the pieces fit together
 
-- **Node.js**: Backend runtime environment
-- **Express**: Web framework for Node.js
-- **PostgreSQL**: Relational database
-- **Prisma ORM**: Database schema management and query builder
-- **Redis**: Caching layer (optional, for future use)
-- **Docker**: Containerization for deployment
-- **Jest**: Unit testing framework
+| User action | Proposed API | Design consideration |
+| --- | --- | --- |
+| Define a record type | GET /api/types, POST /api/types | Keep field identifiers stable when labels change. |
+| Build a form | GET /api/fields | Share validation rules between the browser and server. |
+| Store and filter records | POST /api/rows, GET /api/rows | Specify range filters and pagination. |
+| Move data between tools | POST /api/import, GET /api/export | Report invalid CSV rows with their original line numbers. |
 
-## Features
+## Project documents
 
-- RESTful API for managing:
-  - Types (`TypeDefinition`)
-  - Fields (`FieldDefinition`)
-  - Rows (`Row`)
-- CSV import/export with data validation
-- Error handling and consistent response structure
-- Environment variable support with `.env` files
+- [Backend design](backend/README.md) covers Express, PostgreSQL and Prisma.
+- [Frontend design](frontend/README.md) outlines the React and TypeScript interface.
+- [Coding standards](frontend/CODING_STANDARDS.md) and [version control conventions](frontend/VERSION_CONTROL.md) cover both components.
 
-## Setup Instructions
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/your-org/data-management-backend.git
-   cd data-management-backend
-
-
-2.  **Install dependencies**:
-    
-    ```bash
-    npm install
-    ```
-    
-3.  **Configure environment variables**: Create a `.env` file based on `.env.example`:
-    
-    ```plaintext
-    DATABASE_URL=postgresql://user:password@localhost:5432/dbname
-    PORT=3000
-    ```
-    
-4.  **Run the application**:
-    
-    ```bash
-    npm start
-    ```
-    
-5.  **Run tests**:
-    
-    ```bash
-    npm test
-    ```
-    
-
-API Endpoints
--------------
-
-Method
-
-Endpoint
-
-Description
-
-GET
-
-`/api/types`
-
-Fetch all types
-
-POST
-
-`/api/types`
-
-Create a new type
-
-GET
-
-`/api/fields`
-
-Fetch fields for a type
-
-POST
-
-`/api/rows`
-
-Add a new row
-
-GET
-
-`/api/rows`
-
-Fetch rows with filtering
-
-POST
-
-`/api/import`
-
-Import rows from CSV
-
-GET
-
-`/api/export`
-
-Export rows to CSV
-
-License
--------
-
-This project is licensed under the MIT License.
-
-````yaml
-
+The first implementation milestone could connect a single record type to a form and verify that a CSV round trip preserves its values.
